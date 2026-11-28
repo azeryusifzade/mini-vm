@@ -6,7 +6,7 @@ constexpr int STACK_SIZE = 512;
 enum Insructions : U1
 {
     PUSH,
-    // POP,
+    POP,
     ADD,
     SUB,
     MULT,
@@ -44,6 +44,11 @@ S4 main()
             stack[stack_ptr++] = program[instruction_ptr++];
             break;
         }
+        case Insructions::POP:
+        {
+            --stack_ptr;
+            break;
+        }
         case Insructions::ADD:
         {
             a = stack[--stack_ptr];
@@ -74,6 +79,7 @@ S4 main()
         {
             return stack[instruction_ptr];
         }
+
         
         default:
             break;
