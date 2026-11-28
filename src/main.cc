@@ -1,9 +1,11 @@
 #include <print>
+
 #include <types.hpp>
+#include <binary_reader.hpp>
 
-constexpr int STACK_SIZE = 512; 
+constexpr int STACK_SIZE = 512;
 
-enum Insructions : U1
+enum Instructions : U8
 {
     PUSH,
     POP,
@@ -14,75 +16,139 @@ enum Insructions : U1
     RET
 };
 
-
-S4 main()
+S4 main(int argc, char* argv[])
 {
-    S4 program[] = {
-        Insructions::PUSH, 12,
-        Insructions::PUSH, 312,
-        Insructions::ADD,
-        Insructions::PUSH, 33,
-        Insructions::MULT,
-        Insructions::PRINT,
-        Insructions::RET, 0
-    };
+    if (argc < 2)
+    {
+        std::println("Enter a file name");
+        return -1;
+    }
 
-    S4 stack [STACK_SIZE];
-    S4 instruction_ptr = 0;
-    S4 stack_ptr = 0;
-    S4 a;
-    S4 b;
+    BinaryReader reader(argv[1]);
+    std::vector<U8> program;
+
+    while (auto val = reader.readU8())
+    {
+        program.push_back(*val);
+    }
+
+    S4 stack[STACK_SIZE];
+    std::size_t instruction_ptr = 0;
+    std::size_t stack_ptr = 0;
 
     for (;;)
     {
-        U4 opcode = program[instruction_ptr++];
+        if (instruction_ptr >= program.size())
+        {
+            std::println("Error: unexpected end of program");
+            return -1;
+        }
+
+        U8 opcode = program[instruction_ptr++];
 
         switch (opcode)
         {
-        case Insructions::PUSH:
+        case Instructions::PUSH:
         {
-            stack[stack_ptr++] = program[instruction_ptr++];
+            if (instruction_ptr >= program.size())
+            {
+                std::println("Error: missing PUSH operand");
+                return -1;
+            }
+
+            if (stack_ptr >= STACK_SIZE)
+            {
+                std::println("Error: stack overflow");
+                return -1;
+            }
+
+            stack[stack_ptr++] = static_cast<S4>(program[instruction_ptr++]);
             break;
         }
-        case Insructions::POP:
+
+        case Instructions::POP:
         {
+            if (stack_ptr == 0)
+            {
+                std::println("Error: stack underflow");
+                return -1;
+            }
+
             --stack_ptr;
             break;
         }
-        case Insructions::ADD:
+
+        case Instructions::ADD:
         {
-            a = stack[--stack_ptr];
-            b = stack[--stack_ptr];
+            if (stack_ptr < 2)
+            {
+                std::println("Error: stack underflow");
+                return -1;
+            }
+
+            S4 b = stack[--stack_ptr];
+            S4 a = stack[--stack_ptr];
+
             stack[stack_ptr++] = a + b;
             break;
         }
-        case Insructions::SUB:
+
+        case Instructions::SUB:
         {
-            a = stack[--stack_ptr];
-            b = stack[--stack_ptr];
+            if (stack_ptr < 2)
+            {
+                std::println("Error: stack underflow");
+                return -1;
+            }
+
+            S4 b = stack[--stack_ptr];
+            S4 a = stack[--stack_ptr];
+
             stack[stack_ptr++] = a - b;
             break;
         }
-        case Insructions::MULT:
+
+        case Instructions::MULT:
         {
-            a = stack[--stack_ptr];
-            b = stack[--stack_ptr];
+            if (stack_ptr < 2)
+            {
+                std::println("Error: stack underflow");
+                return -1;
+            }
+
+            S4 b = stack[--stack_ptr];
+            S4 a = stack[--stack_ptr];
+
             stack[stack_ptr++] = a * b;
             break;
         }
-        case Insructions::PRINT:
+
+        case Instructions::PRINT:
         {
-            std::println("{}",stack[stack_ptr - 1]);
+            if (stack_ptr == 0)
+            {
+                std::println("Error: stack underflow");
+                return -1;
+            }
+
+            std::println("{}", stack[stack_ptr - 1]);
             break;
-        }
-        case Insructions::RET:
-        {
-            return stack[instruction_ptr];
         }
 
-        
+        case Instructions::RET:
+        {
+            if (stack_ptr == 0)
+            {
+                std::println("Error: stack underflow");
+                return -1;
+            }
+
+            return stack[--stack_ptr];
+        }
+
         default:
-            break;
+            std::println("Error: invalid opcode {}", opcode);
+            return -1;
         }
     }
 }
