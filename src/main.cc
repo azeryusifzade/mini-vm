@@ -6,14 +6,10 @@ constexpr int STACK_SIZE = 1024;
 
 enum Instructions : U8
 {
-    PUSH,
-    POP,
-    ADD,
-    SUB,
-    MULT,
-    PRINT,
-    GOTO,
-    RET
+    /* 0 */PUSH,       /* 1 */POP,
+    /* 2 */ADD,        /* 3 */SUB,
+    /* 4 */MULT,       /* 5 */PRINT,
+    /* 6 */GOTO,       /* 7 */RET
 };
 
 S4 main(int argc, char* argv[])
@@ -35,7 +31,7 @@ S4 main(int argc, char* argv[])
         Instructions::PUSH, 20,
         Instructions::MULT,
         Instructions::PRINT,
-        Instructions::GOTO, 0,
+        Instructions::GOTO, 9,
         Instructions::RET
     };
 
