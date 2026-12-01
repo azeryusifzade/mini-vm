@@ -25,7 +25,8 @@ S4 main(int argc, char* argv[])
 
 //  BinaryReader reader(argv[1]);
 
-    std::vector<U8> program {
+    std::vector<U8> program 
+    {
         Instructions::PUSH, 5,
         Instructions::PUSH, 10,
         Instructions::ADD,
