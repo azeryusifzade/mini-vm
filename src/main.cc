@@ -2,7 +2,7 @@
 #include <types.hpp>
 #include <binary_reader.hpp>
 
-constexpr int STACK_SIZE = 512;
+constexpr int STACK_SIZE = 1024;
 
 enum Instructions : U8
 {
@@ -12,6 +12,7 @@ enum Instructions : U8
     SUB,
     MULT,
     PRINT,
+    GOTO,
     RET
 };
 
@@ -34,6 +35,7 @@ S4 main(int argc, char* argv[])
         Instructions::PUSH, 20,
         Instructions::MULT,
         Instructions::PRINT,
+        Instructions::GOTO, 0,
         Instructions::RET
     };
 
@@ -144,6 +146,17 @@ S4 main(int argc, char* argv[])
             }
 
             printf("%d\n", stack[stack_ptr - 1]);
+            break;
+        }
+
+        case Instructions::GOTO:
+        {
+            if(instruction_ptr == program.size())
+            {
+                printf("Error: reached the end of program\n");
+                return -1;
+            }
+            instruction_ptr = program[instruction_ptr];
             break;
         }
 
