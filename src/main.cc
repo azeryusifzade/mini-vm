@@ -1,5 +1,4 @@
-#include <print>
-
+#include <stdio.h>
 #include <types.hpp>
 #include <binary_reader.hpp>
 
@@ -20,7 +19,7 @@ S4 main(int argc, char* argv[])
 {
     if (argc < 2)
     {
-        std::println("Enter a file name");
+        printf("Enter a file name\n");
         return -1;
     }
 
@@ -40,7 +39,7 @@ S4 main(int argc, char* argv[])
     {
         if (instruction_ptr >= program.size())
         {
-            std::println("Error: unexpected end of program");
+            printf("Error: unexpected end of program\n");
             return -1;
         }
 
@@ -52,13 +51,13 @@ S4 main(int argc, char* argv[])
         {
             if (instruction_ptr >= program.size())
             {
-                std::println("Error: missing PUSH operand");
+                printf("Error: missing PUSH operand\n");
                 return -1;
             }
 
             if (stack_ptr >= STACK_SIZE)
             {
-                std::println("Error: stack overflow");
+                printf("Error: stack overflow\n");
                 return -1;
             }
 
@@ -70,7 +69,7 @@ S4 main(int argc, char* argv[])
         {
             if (stack_ptr == 0)
             {
-                std::println("Error: stack underflow");
+                printf("Error: stack underflow\n");
                 return -1;
             }
 
@@ -82,7 +81,7 @@ S4 main(int argc, char* argv[])
         {
             if (stack_ptr < 2)
             {
-                std::println("Error: stack underflow");
+                printf("Error: stack underflow\n");
                 return -1;
             }
 
@@ -97,7 +96,7 @@ S4 main(int argc, char* argv[])
         {
             if (stack_ptr < 2)
             {
-                std::println("Error: stack underflow");
+                printf("Error: stack underflow\n");
                 return -1;
             }
 
@@ -112,7 +111,7 @@ S4 main(int argc, char* argv[])
         {
             if (stack_ptr < 2)
             {
-                std::println("Error: stack underflow");
+                printf("Error: stack underflow\n");
                 return -1;
             }
 
@@ -127,11 +126,11 @@ S4 main(int argc, char* argv[])
         {
             if (stack_ptr == 0)
             {
-                std::println("Error: stack underflow");
+                printf("Error: stack underflow\n");
                 return -1;
             }
 
-            std::println("{}", stack[stack_ptr - 1]);
+            printf("%d\n", stack[stack_ptr - 1]);
             break;
         }
 
@@ -139,7 +138,7 @@ S4 main(int argc, char* argv[])
         {
             if (stack_ptr == 0)
             {
-                std::println("Error: stack underflow");
+                printf("Error: stack underflow\n");
                 return -1;
             }
 
@@ -147,7 +146,7 @@ S4 main(int argc, char* argv[])
         }
 
         default:
-            std::println("Error: invalid opcode {}", opcode);
+            printf("Error: invalid opcode %llu\n", opcode);
             return -1;
         }
     }
