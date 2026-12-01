@@ -1,3 +1,42 @@
+<!-- # Linux / MacOS
+cmake -S . -B build
+cd build
+cmake --build .
+
 # Windows
 cmake -S . -B build -G "MinGW Makefiles"
-cmake --build build
+cd build
+cmake --build .
+
+-->
+
+# Mini VM
+
+A lightweight, experimental stack-based virtual machine written in C++, designed primarily for resource-constrained embedded systems and microcontrollers.
+
+The project aims to provide a minimal bytecode execution environment with minimal memory footprint, with the main target of embedded operating systems and environments such as [MiniOS-ESP](https://github.com/VuqarAhadli/MiniOS-ESP).
+
+Currently under active development.
+
+## Architecture
+
+The VM follows a stack-based execution model.
+
+Its main components are:
+
+- **Bytecode:** A sequence of instructions executed by the VM.
+- **Instruction Pointer (IP):** Tracks the current instruction.
+- **Operand Stack:** Stores operands and intermediate results.
+- **Instruction Dispatcher:** Decodes opcodes and executes their corresponding operations.
+
+## Instruction Set
+
+| Instruction | Description | Operand |
+|---|---|---|
+| `PUSH` | Pushes a value onto the stack | `U8` |
+| `POP` | Removes the top value from the stack | None |
+| `ADD` | Adds the top two values | None |
+| `SUB` | Subtracts the top value from the second value | None |
+| `MULT` | Multiplies the top two values | None |
+| `PRINT` | Prints the top stack value | None |
+| `RET` | Returns the top stack value and terminates execution | None |
