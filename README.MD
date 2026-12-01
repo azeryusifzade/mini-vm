@@ -1,15 +1,3 @@
-<!-- # Linux / MacOS
-cmake -S . -B build
-cd build
-cmake --build .
-
-# Windows
-cmake -S . -B build -G "MinGW Makefiles"
-cd build
-cmake --build .
-
--->
-
 # Mini VM
 
 ```text
@@ -48,3 +36,20 @@ Its main components are:
 | `MULT` | Multiplies the top two values | None |
 | `PRINT` | Prints the top stack value | None |
 | `RET` | Returns the top stack value and terminates execution | None |
+
+# Build
+In order to build mvm you need `cmake` and a modern C++ compiler installed on your computer.
+
+### Linux / MacOS / BSD
+```bash
+cmake -S . -B build
+cd build
+cmake --build .
+```
+### Windows
+```bash
+cmake -S . -B build -G "MinGW Makefiles"
+cd build
+cmake --build .
+```
+
