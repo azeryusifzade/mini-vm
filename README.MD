@@ -31,6 +31,7 @@ Its main components are:
 |---|---|---|
 | `PUSH` | Pushes a value onto the stack | `U8` |
 | `POP` | Removes the top value from the stack | None |
+| `GOTO` | Moves the instruction pointer to a specified location | `U8` |
 | `ADD` | Adds the top two values | None |
 | `SUB` | Subtracts the top value from the second value | None |
 | `MULT` | Multiplies the top two values | None |
