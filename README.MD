@@ -12,6 +12,14 @@ cmake --build .
 
 # Mini VM
 
+```text
+    __  ____    ____  ___
+   /  |/  / |  / /  |/  /
+  / /|_/ /| | / / /|_/ / 
+ / /  / / | |/ / /  / /  
+/_/  /_/  |___/_/  /_/   
+```
+
 A lightweight, experimental stack-based virtual machine written in C++, designed primarily for resource-constrained embedded systems and microcontrollers.
 
 The project aims to provide a minimal bytecode execution environment with minimal memory footprint, with the main target of embedded operating systems and environments such as [MiniOS-ESP](https://github.com/VuqarAhadli/MiniOS-ESP).
