@@ -20,16 +20,28 @@ S4 main(int argc, char* argv[])
     if (argc < 2)
     {
         printf("Enter a file name\n");
-        return -1;
+//      return -1;
     }
 
-    BinaryReader reader(argv[1]);
-    std::vector<U8> program;
+//  BinaryReader reader(argv[1]);
 
+    std::vector<U8> program {
+        Instructions::PUSH, 5,
+        Instructions::PUSH, 10,
+        Instructions::ADD,
+        Instructions::PRINT,
+        Instructions::PUSH, 20,
+        Instructions::MULT,
+        Instructions::PRINT,
+        Instructions::RET
+    };
+
+    /*
     while (auto val = reader.readU8())
     {
         program.push_back(*val);
     }
+    */
 
     S4 stack[STACK_SIZE];
     std::size_t instruction_ptr = 0;
