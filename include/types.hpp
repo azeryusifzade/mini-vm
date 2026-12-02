@@ -2,10 +2,10 @@
 
 #include <cstdint>
 
-using U1 = std::uint8_t;
-using U2 = std::uint16_t; 
-using U4 = std::uint32_t;
-using U8 = std::uint64_t;
+using U1 = std::uint8_t;  // Unsigned Byte
+using U2 = std::uint16_t; // Unsigned Short
+using U4 = std::uint32_t; // Unsigned Int
+using U8 = std::uint64_t; // Unsigned Long
 
 using S1 = std::int8_t;   // Byte
 using S2 = std::int16_t;  // Short
