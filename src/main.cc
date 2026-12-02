@@ -24,11 +24,11 @@ S4 main(int argc, char* argv[])
 
     std::vector<U8> program 
     {
-        Instructions::PUSH, 5,
-        Instructions::PUSH, 10,
+        Instructions::PUSH, 2,
+        Instructions::PUSH, 6,
         Instructions::ADD,
         Instructions::PRINT,
-        Instructions::PUSH, 20,
+        Instructions::PUSH, 2,
         Instructions::MULT,
         Instructions::PRINT,
         Instructions::GOTO, 9,
