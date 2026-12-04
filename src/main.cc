@@ -6,10 +6,10 @@ constexpr int STACK_SIZE = 1024;
 
 enum Instructions : U8
 {
-    /* 0 */PUSH,       /* 1 */POP,
-    /* 2 */ADD,        /* 3 */SUB,
-    /* 4 */MULT,       /* 5 */PRINT,
-    /* 6 */GOTO,       /* 7 */RET
+    /* 0 */ PUSH,       /* 1 */ POP,
+    /* 2 */ ADD,        /* 3 */ SUB,
+    /* 4 */ MULT,       /* 5 */ PRINT,
+    /* 6 */ GOTO,       /* 7 */ RET
 };
 
 S4 main(int argc, char* argv[])
