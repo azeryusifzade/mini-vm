@@ -9,7 +9,8 @@ enum Instructions : U8
     /* 0 */ PUSH,       /* 1 */ POP,
     /* 2 */ ADD,        /* 3 */ SUB,
     /* 4 */ MULT,       /* 5 */ PRINT,
-    /* 6 */ GOTO,       /* 7 */ RET
+    /* 6 */ GOTO,       /* 7 */ NOP,
+    /* 8 */ RET
 };
 
 S4 main(int argc, char* argv[])
@@ -153,6 +154,11 @@ S4 main(int argc, char* argv[])
                 return -1;
             }
             instruction_ptr = program[instruction_ptr];
+            break;
+        }
+
+        case Instructions::NOP:
+        {
             break;
         }
 
