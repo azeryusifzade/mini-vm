@@ -11,8 +11,7 @@ BinaryReader::BinaryReader(const std::string& filename) : stream(filename, std::
 
 /**
  * Reads 1 byte from the file.
- * We will use this to read the constant pool tags.
- */
+ **/
 std::optional<U1> BinaryReader::readU1()
 {
     U1 buffer[1];
@@ -26,7 +25,7 @@ std::optional<U1> BinaryReader::readU1()
 
 /**
  * Reads 2 bytes from the file.
- */
+ **/
 std::optional<U2> BinaryReader::readU2()
 {
     U1 buffer[2];
@@ -38,7 +37,9 @@ std::optional<U2> BinaryReader::readU2()
 }
 
 
-
+/**
+ * Reads 4 bytes from the file.
+ **/
 std::optional<U4> BinaryReader::readU4()
 {
     U1 buffer[4];
@@ -49,6 +50,9 @@ std::optional<U4> BinaryReader::readU4()
     return (U4(buffer[0]) << 24) | (U4(buffer[1]) << 16) | (U4(buffer[2]) << 8) | U4(buffer[3]);
 }
 
+/**
+ * Reads 8 bytes from the file.
+ **/
 std::optional<U8> BinaryReader::readU8()
 {
     U1 buffer[8];
@@ -65,6 +69,9 @@ std::optional<U8> BinaryReader::readU8()
     return val;
 }
 
+/**
+ * Reads (N) bytes from the file.
+ **/
 std::vector<U1> BinaryReader::readBytes(std::size_t count)
 {
     std::vector<U1> buffer(count);
@@ -73,6 +80,9 @@ std::vector<U1> BinaryReader::readBytes(std::size_t count)
     return buffer;
 }
 
+/**
+ * Skips (N) bytes in the file.
+ **/
 void BinaryReader::skip(std::size_t bytes)
 {
     stream.seekg(bytes, std::ios::cur);
