@@ -37,6 +37,7 @@ S4 main(int argc, char* argv[])
         Instructions::SUB, 
         Instructions::IFEQ, 14, 9,
         Instructions::PRINT,
+        Instructions::IFNEQ, 10, 9,
         Instructions::RET
     };
 
