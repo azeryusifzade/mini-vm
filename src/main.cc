@@ -18,10 +18,10 @@ S4 main(int argc, char* argv[])
     if (argc < 2)
     {
         printf("Enter a file name\n");
-//      return -1;
+        // return -1;
     }
 
-//  BinaryReader reader(argv[1]);
+    // BinaryReader reader(argv[1]);
 
     std::vector<U8> program 
     {
