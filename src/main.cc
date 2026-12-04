@@ -34,7 +34,8 @@ S4 main(int argc, char* argv[])
         Instructions::PRINT,
         Instructions::PUSH, 2,
         Instructions::SUB, 
-        Instructions::IFEQ, 9, 12,
+        Instructions::IFEQ, 14, 9,
+        Instructions::PRINT,
         Instructions::RET
     };
 
@@ -178,7 +179,7 @@ S4 main(int argc, char* argv[])
                 return -1;
             }
 
-            S4 stack_top = stack[--stack_ptr];
+            S4 stack_top = stack[stack_ptr - 1];
             S4 comparison_value = program[instruction_ptr++];
             S4 target_address = program[instruction_ptr++];
 
