@@ -38,6 +38,7 @@ Its main components are:
 | `PRINT` | Prints the top stack value | None |
 | `NOP` | No operation | None |
 | `IFEQ` | Compares the top stack value with the operand. If equal, jumps to the second operand. | None |
+| `IFNEQ` | Compares the top stack value with the operand. If not equal, jumps to the second operand. | None |
 | `RET` | Returns the top stack value and terminates execution | None |
 
 # Build
