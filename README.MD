@@ -36,6 +36,7 @@ Its main components are:
 | `SUB` | Subtracts the top value from the second value | None |
 | `MULT` | Multiplies the top two values | None |
 | `PRINT` | Prints the top stack value | None |
+| `NOP` | No operation | None |
 | `RET` | Returns the top stack value and terminates execution | None |
 
 # Build
