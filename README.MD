@@ -37,6 +37,7 @@ Its main components are:
 | `MULT` | Multiplies the top two values | None |
 | `PRINT` | Prints the top stack value | None |
 | `NOP` | No operation | None |
+| `IFEQ` | Compares the top stack value with the operand. If equal, jumps to the second operand. | None |
 | `RET` | Returns the top stack value and terminates execution | None |
 
 # Build
