@@ -10,7 +10,8 @@ enum Instructions : U8
     /* 2 */ ADD,        /* 3 */ SUB,
     /* 4 */ MULT,       /* 5 */ PRINT,
     /* 6 */ GOTO,       /* 7 */ NOP,
-    /* 8 */ IFEQ,       /* 9 */ RET
+    /* 8 */ IFEQ,       /* 9 */ IFNEQ,
+    /* 10 */ RET
 };
 
 S4 main(int argc, char* argv[])
@@ -184,6 +185,25 @@ S4 main(int argc, char* argv[])
             S4 target_address = program[instruction_ptr++];
 
             if (stack_top == comparison_value)
+            {
+                instruction_ptr = static_cast<U8>(target_address);
+            }
+            break;
+        }
+
+        case Instructions::IFNEQ:
+        {
+            if (stack_ptr == 0)
+            {
+                printf("Error: stack underflow\n");
+                return -1;
+            }
+
+            S4 stack_top = stack[stack_ptr - 1];
+            S4 comparison_value = program[instruction_ptr++];
+            S4 target_address = program[instruction_ptr++];
+
+            if (stack_top != comparison_value)
             {
                 instruction_ptr = static_cast<U8>(target_address);
             }
