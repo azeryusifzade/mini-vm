@@ -4,7 +4,7 @@
 
 constexpr int STACK_SIZE = 1024;
 
-enum Instructions : U8
+enum Instructions : U4
 {
     /* 0 */ PUSH,       /* 1 */ POP,
     /* 2 */ ADD,        /* 3 */ SUB,
@@ -24,7 +24,7 @@ S4 main(int argc, char* argv[])
 
     // BinaryReader reader(argv[1]);
 
-    std::vector<U8> program 
+    std::vector<U4> program 
     {
         Instructions::PUSH, 2,
         Instructions::PUSH, 6,
@@ -60,7 +60,7 @@ S4 main(int argc, char* argv[])
             return -1;
         }
 
-        U8 opcode = program[instruction_ptr++];
+        U4 opcode = program[instruction_ptr++];
 
         switch (opcode)
         {
