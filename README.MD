@@ -29,7 +29,7 @@ Its main components are:
 
 | Instruction | Description | Operand |
 |---|---|---|
-| `PUSH` | Pushes a value onto the stack | `U8` |
+| `PUSH` | Pushes a value onto the stack | `U4` |
 | `POP` | Removes the top value from the stack | None |
 | `GOTO` | Moves the instruction pointer to a specified location | `U8` |
 | `ADD` | Adds the top two values | None |
@@ -37,8 +37,9 @@ Its main components are:
 | `MULT` | Multiplies the top two values | None |
 | `PRINT` | Prints the top stack value | None |
 | `NOP` | No operation | None |
-| `IFEQ` | Compares the top stack value with the operand. If equal, jumps to the second operand. | None |
-| `IFNEQ` | Compares the top stack value with the operand. If not equal, jumps to the second operand. | None |
+| `IFEQ` | Compares the top stack value with the operand. If equal, jumps to the second operand. | `U4` |
+| `IFNEQ` | Compares the top stack value with the operand. If not equal, jumps to the second operand. | `U4` |
+| `IFGT` | Compares the top stack value with the operand. If greater, jumps to the second operand. | `U4` |
 | `RET` | Returns the top stack value and terminates execution | None |
 
 # Build
