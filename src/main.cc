@@ -221,6 +221,30 @@ S4 main(int argc, char* argv[])
             break;
         }
 
+        case Instructions::IFGT:
+        {
+            if (stack_ptr == 0)
+            {
+                printf("Error: stack underflow\n");
+                return -1;
+            }
+
+            S4 stack_top = stack[stack_ptr - 1];
+            S4 comparison_value = static_cast<S4>(program[instruction_ptr++]);
+            S4 target_address = static_cast<S4>(program[instruction_ptr++]);
+
+            if (stack_top > comparison_value)
+            {
+                if (static_cast<size_t>(target_address) >= program.size() || target_address < 0)
+                {
+                    printf("Error: invalid IFGT target address %d\n", target_address);
+                    return -1;
+                }
+                instruction_ptr = static_cast<U8>(target_address);
+            }
+            break;
+        }
+
         case Instructions::RET:
         {
             if (stack_ptr == 0)
