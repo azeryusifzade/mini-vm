@@ -1,0 +1,19 @@
+Mini VM program format proposal:
+
+START
+
+Magic:
+32 bits
+|0xBABA|
+
+->
+2 bits 
+|00|
+
+->
+32 bits program size
+|0x0000|
+
+->
+program starting from 66 bits to 66 + program size
+
