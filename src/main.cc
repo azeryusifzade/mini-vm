@@ -1,18 +1,10 @@
 #include <stdio.h>
 #include <types.hpp>
 #include <binary_reader.hpp>
+#include <instructions.hpp>
+#include <common.hpp>
 
-constexpr int STACK_SIZE = 1024;
 
-enum Instructions : U4
-{
-    /* 0 */   PUSH,       /* 1 */   POP,
-    /* 2 */   ADD,        /* 3 */   SUB,
-    /* 4 */   MULT,       /* 5 */   PRINT,
-    /* 6 */   GOTO,       /* 7 */   NOP,
-    /* 8 */   IFEQ,       /* 9 */   IFNEQ,
-    /* 10 */  IFGT,       /* 11 */  RET
-};
 
 S4 main(int argc, char* argv[])
 {
