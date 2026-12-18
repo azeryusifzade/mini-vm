@@ -4,7 +4,7 @@ START
 
 Magic:
 32 bits
-|0xBABA|
+|0x0CF2|
 
 ->
 2 bits 
