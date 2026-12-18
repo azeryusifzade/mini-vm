@@ -1,18 +1,10 @@
 #include <stdio.h>
 #include <types.hpp>
 #include <binary_reader.hpp>
+#include <instructions.hpp>
+#include <common.hpp>
 
-constexpr int STACK_SIZE = 1024;
 
-enum Instructions : U8
-{
-    /* 0 */ PUSH,       /* 1 */ POP,
-    /* 2 */ ADD,        /* 3 */ SUB,
-    /* 4 */ MULT,       /* 5 */ PRINT,
-    /* 6 */ GOTO,       /* 7 */ NOP,
-    /* 8 */ IFEQ,       /* 9 */ IFNEQ,
-    /* 10 */ RET
-};
 
 S4 main(int argc, char* argv[])
 {
@@ -24,7 +16,7 @@ S4 main(int argc, char* argv[])
 
     // BinaryReader reader(argv[1]);
 
-    std::vector<U8> program 
+    std::vector<U4> program 
     {
         Instructions::PUSH, 2,
         Instructions::PUSH, 6,
@@ -60,7 +52,7 @@ S4 main(int argc, char* argv[])
             return -1;
         }
 
-        U8 opcode = program[instruction_ptr++];
+        U4 opcode = program[instruction_ptr++];
 
         switch (opcode)
         {
@@ -214,6 +206,30 @@ S4 main(int argc, char* argv[])
                 if (static_cast<size_t>(target_address) >= program.size() || target_address < 0)
                 {
                     printf("Error: invalid IFNEQ target address %d\n", target_address);
+                    return -1;
+                }
+                instruction_ptr = static_cast<U8>(target_address);
+            }
+            break;
+        }
+
+        case Instructions::IFGT:
+        {
+            if (stack_ptr == 0)
+            {
+                printf("Error: stack underflow\n");
+                return -1;
+            }
+
+            S4 stack_top = stack[stack_ptr - 1];
+            S4 comparison_value = static_cast<S4>(program[instruction_ptr++]);
+            S4 target_address = static_cast<S4>(program[instruction_ptr++]);
+
+            if (stack_top > comparison_value)
+            {
+                if (static_cast<size_t>(target_address) >= program.size() || target_address < 0)
+                {
+                    printf("Error: invalid IFGT target address %d\n", target_address);
                     return -1;
                 }
                 instruction_ptr = static_cast<U8>(target_address);
