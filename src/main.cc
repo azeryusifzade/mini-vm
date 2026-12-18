@@ -3,7 +3,7 @@
 #include <binary_reader.hpp>
 #include <instructions.hpp>
 #include <common.hpp>
-
+#include <debug.hpp>
 
 
 S4 main(int argc, char* argv[])
@@ -244,7 +244,7 @@ S4 main(int argc, char* argv[])
                 printf("Error: stack underflow\n");
                 return -1;
             }
-
+            printStack(stack, stack_ptr);
             return stack[--stack_ptr];
         }
 

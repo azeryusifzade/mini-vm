@@ -21,6 +21,8 @@ file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS
 
 add_executable(mvm
     ${SOURCES}
+        src/debug.cpp
+        include/debug.hpp
 )
 
 target_include_directories(mvm PRIVATE
