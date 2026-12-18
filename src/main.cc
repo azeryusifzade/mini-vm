@@ -27,11 +27,13 @@
 #include <debug.hpp>
 
 
+
 S4 main(int argc, char* argv[])
 {
-    if (argc < 2)
+    if (argc == 2)
     {
-        printf("Enter a file name\n");
+        printf("Debug mode enabled\n");
+        debugMode = true;
         // return -1;
     }
 
@@ -265,7 +267,10 @@ S4 main(int argc, char* argv[])
                 printf("Error: stack underflow\n");
                 return -1;
             }
-            printStack(stack, stack_ptr);
+            if(debugMode)
+            {
+                printStack(stack, stack_ptr);
+            }
             return stack[--stack_ptr];
         }
 
